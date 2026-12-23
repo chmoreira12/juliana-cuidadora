@@ -1,0 +1,95 @@
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header" (keydown.escape)="closeMenu()">
+  <div class="container nav-inner">
+    <a class="brand" href="#inicio" aria-label="Juliana Souza, início" (click)="closeMenu()">
+      <span class="brand-monogram" aria-hidden="true">j.</span>
+      <span class="brand-name">Juliana Souza<small>CUIDADORA DE PESSOAS</small></span>
+    </a>
+    <button class="menu-toggle" type="button" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-controls="navigation" [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"><span></span><span></span></button>
+    <nav id="navigation" [class.open]="menuOpen()" aria-label="Navegação principal">
+      <a href="#sobre" (click)="closeMenu()">Sobre</a>
+      <a href="#especialidades" (click)="closeMenu()">Especialidades</a>
+      <a href="#plantoes" (click)="closeMenu()">Plantões</a>
+      <a href="#contato" (click)="closeMenu()">Contato</a>
+    </nav>
+    <a class="button nav-contact" [href]="contact" target="_blank" rel="noopener noreferrer">Fale comigo <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="hero" id="inicio" aria-labelledby="hero-heading">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> CUIDADO HUMANO E INDIVIDUALIZADO</div>
+        <h1 id="hero-heading">Cuidar é estar<br>presente <em>de verdade.</em></h1>
+        <p>Sou Juliana Souza, cuidadora de pessoas, especialista no cuidado de idosos e crianças neurodivergentes. Acompanho cada pessoa com respeito, acolhimento e dedicação.</p>
+        <div class="hero-actions">
+          <a class="button" [href]="contact" target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp <span aria-hidden="true">→</span></a>
+          <a href="#especialidades" class="secondary-link">Conheça meu trabalho <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="/images/cuidado-idosos.webp" alt="Imagem ilustrativa de uma cuidadora conversando carinhosamente com uma senhora idosa" width="1536" height="1024" fetchpriority="high">
+        <figcaption>Imagem ilustrativa</figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="trust-band">
+    <div class="container band-inner">
+      <div><span class="band-mark" aria-hidden="true"></span><strong>Respeito à individualidade</strong></div>
+      <div><span class="band-mark" aria-hidden="true"></span><strong>Presença e acolhimento</strong></div>
+      <div><span class="band-mark" aria-hidden="true"></span><strong>Cuidado na rotina</strong></div>
+    </div>
+  </div>
+  <section class="section about container" id="sobre" aria-labelledby="sobre-heading">
+    <div class="section-tag">SOBRE MIM</div>
+    <div class="about-copy">
+      <h2 id="sobre-heading">Cada pessoa merece um cuidado <em>único.</em></h2>
+      <div><p>Meu trabalho é acompanhar pessoas que precisam de apoio no dia a dia, respeitando sua autonomia, seu ritmo e a maneira como cada uma se comunica e vive.</p><p>Atuo junto às famílias para combinar o acompanhamento de acordo com suas necessidades, dentro e fora da residência.</p></div>
+    </div>
+  </section>
+  <section class="specialties section" id="especialidades" aria-labelledby="specialties-heading">
+    <div class="container">
+      <div class="section-heading"><span class="section-tag">ESPECIALIDADES</span><h2 id="specialties-heading">Para quem eu <em>cuido.</em></h2><p>Atenção individualizada em diferentes fases da vida.</p></div>
+      <div class="specialty-grid">
+        <div class="specialty-list">
+          <article class="specialty-card">
+            <div class="specialty-content"><h3>Cuidado de idosos</h3><p>Companhia, apoio à rotina e acompanhamento respeitoso, considerando a autonomia, preferências e necessidades de cada pessoa.</p><a [href]="contact" target="_blank" rel="noopener noreferrer">Conversar sobre o atendimento <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="specialty-card">
+            <div class="specialty-content"><h3>Crianças neurodivergentes</h3><p>Acompanhamento acolhedor, respeitando o ritmo, formas de comunicação, interesses e necessidades individuais da criança.</p><a [href]="contact" target="_blank" rel="noopener noreferrer">Conversar sobre o atendimento <span aria-hidden="true">→</span></a></div>
+          </article>
+        </div>
+        <figure class="specialty-photo"><img src="/images/cuidado-criancas.webp" alt="Imagem ilustrativa de uma cuidadora e uma criança compartilhando uma atividade lúdica" width="1536" height="1024" loading="lazy"><figcaption>Imagem ilustrativa</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section container shifts" id="plantoes" aria-labelledby="shifts-heading">
+    <div class="section-heading"><span class="section-tag">PLANTÕES</span><h2 id="shifts-heading">Cuidado que se adapta <em>à sua rotina.</em></h2><p>Escolha o tipo de acompanhamento que faz sentido para a sua família.</p></div>
+    <div class="shift-grid">
+      @for (shift of shifts; track shift.label) {
+        <article class="shift-card">
+          <span class="shift-icon" aria-hidden="true">{{shift.symbol}}</span>
+          <h3>Plantões {{shift.label.toLowerCase()}}</h3>
+          <p>{{shift.description}}</p>
+          <a [href]="shiftLink(shift.label)" target="_blank" rel="noopener noreferrer">Consultar disponibilidade <span aria-hidden="true">→</span></a>
+        </article>
+      }
+    </div>
+  </section>
+  <section class="care" aria-labelledby="care-heading">
+    <div class="container care-inner">
+      <div><div class="section-tag">ACOMPANHAMENTO INTEGRAL</div><h2 id="care-heading">Onde a vida acontece, <em>o cuidado acompanha.</em></h2><p>Presença dentro e fora da residência, de acordo com a rotina e as necessidades combinadas com a família.</p></div>
+      <div class="care-options">
+        <article><span class="care-dot"></span><div><h3>Dentro da residência</h3><p>Companhia e apoio no dia a dia, no ambiente familiar.</p></div></article>
+        <article><span class="care-dot"></span><div><h3>Fora da residência</h3><p>Acompanhamento em compromissos, passeios e atividades cotidianas combinadas.</p></div></article>
+      </div>
+    </div>
+  </section>
+  <section class="section contact container" id="contato" aria-labelledby="contact-heading">
+    <div class="contact-panel"><div class="section-tag">VAMOS CONVERSAR</div><h2 id="contact-heading">O cuidado começa <em>com uma conversa.</em></h2><p>Conte-me sobre a pessoa que precisa de acompanhamento. Vamos entender juntos a rotina e a disponibilidade de plantões.</p><a class="button" [href]="contact" target="_blank" rel="noopener noreferrer">Entrar em contato pelo WhatsApp <span aria-hidden="true">→</span></a><p class="phone">(21) 98898-1412</p></div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner"><a class="brand" href="#inicio"><span class="brand-monogram" aria-hidden="true">j.</span><span class="brand-name">Juliana Souza<small>CUIDADORA DE PESSOAS</small></span></a><p>Portfólio profissional · Fotografias ilustrativas geradas por IA.</p><a class="back-top" href="#inicio">Voltar ao início ↑</a></div>
+</footer>
+<a class="floating-contact" [href]="contact" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp, abre em nova aba"><span aria-hidden="true">→</span><span class="floating-label">WhatsApp</span></a>
